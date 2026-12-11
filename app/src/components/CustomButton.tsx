@@ -1,5 +1,5 @@
 import { ButtonProps } from "@/types/type";
-import { Text, TouchableOpacity } from "react-native";
+import { ActivityIndicator, Text, TouchableOpacity } from "react-native";
 
 const getBgVariantStyle = (variant: ButtonProps['bgVariant']) => {
     switch(variant){
@@ -39,6 +39,7 @@ const CustomButton = ({
     IconLeft,
     IconRight,
     className,
+    loading,
     ...props
 }: ButtonProps) => <TouchableOpacity onPress={onPress}
         className={`w-full rounded-full p-4 flex flex-row justify-center items-center shadow-md shadow-neutral-400/70
@@ -47,7 +48,9 @@ const CustomButton = ({
         {...props}
     >
     {IconLeft && <IconLeft/>}
+    {loading? <ActivityIndicator color="#ffffff" /> :
     <Text className={`text-lg font-bold ${getTextVariantStyle(textVariant)}`}>{title}</Text>
+    }
     {IconRight && <IconRight/>}
 </TouchableOpacity>
 

@@ -60,6 +60,7 @@ declare interface ButtonProps extends TouchableOpacityProps {
     IconLeft?: React.ComponentType<any>;
     IconRight?: React.ComponentType<any>;
     className?: string;
+    loading?: boolean
 }
 
 declare interface GoogleInputProps {
@@ -78,16 +79,7 @@ declare interface GoogleInputProps {
     }) => void;
 }
 
-declare interface InputFieldProps extends TextInputProps {
-    label: string;
-    icon?: any;
-    secureTextEntry?: boolean;
-    labelStyle?: string;
-    containerStyle?: string;
-    inputStyle?: string;
-    iconStyle?: string;
-    className?: string;
-}
+
 
 declare interface PaymentProps {
     fullName: string;
