@@ -1,12 +1,122 @@
-import { View, Text } from 'react-native'
+import CustomButton from '@/components/CustomButton'
+import FormInput from '@/components/forms/FormInput'
+import PasswordInput from '@/components/forms/PasswordInput'
+import OAuth from '@/components/GAuth'
+import { icons, images } from '@/constants'
+import { signinSchema, SigninType } from '@/schema/auth.schema'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Link } from 'expo-router'
+import { Controller, useForm } from 'react-hook-form'
+import { View, Text, ScrollView, TouchableWithoutFeedback, KeyboardAvoidingView, Platform, Image } from 'react-native'
+import { useMutation } from '@tanstack/react-query'
 
+const Signin = () => {
 
-const signin = () => {
+      const {control, handleSubmit, formState:{errors}} = useForm<SigninType>({
+          resolver: zodResolver(signinSchema),
+          defaultValues:{
+              email:"",
+              password:"",
+          }
+      })
+
+      const mutation = useMutation({
+          mutationFn: async (data:SigninType) => {
+              console.log(data)
+          }
+      })
+      const signin = async (data:SigninType) => {
+          try {
+              await mutation.mutateAsync(data)
+          } catch (error) {
+              console.log(error)
+          }
+      }
+      
   return (
-    <View>
-      <Text>signin</Text>
-    </View>
+   <KeyboardAvoidingView 
+        className="flex-1"
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+            >
+        <TouchableWithoutFeedback>
+        <ScrollView 
+        className="flex-1 bg-white"
+        contentContainerClassName="pb-40"
+        showsVerticalScrollIndicator={false}
+        >
+            <View>
+                <View className=" w-full h-[250px]">
+                    <Image source={images.signUpCar} className="z-0 w-full h-[250px]" />
+                    <Text className="text-2xl  text-black font-JakartaBold  bottom-5 left-5">
+                        Welcome 👋
+                    </Text>
+                </View>
+                <View className="mt-10 p-5 gap-5">
+
+
+                <Controller
+                    control={control}
+                    name="email"
+                    render={({field:{value,onBlur,onChange}}) => (
+                        <FormInput
+                            label="Email"
+                            placeholder="Enter your email"
+                            value={value}
+                            onChangeText={onChange}
+                            onBlur={onBlur}
+                            autoCapitalize="none"
+                            keyboardType="email-address"
+                            icon={icons.email}
+                            error={errors.email?.message}
+                            autoCorrect={false}
+                            />
+
+                    )}
+                />
+
+                <Controller
+                    control={control}
+                    name="password"
+                    render={({field:{value,onBlur,onChange}}) => (
+                        <PasswordInput
+                            label="Password"
+                            placeholder="Enter your password"
+                            value={value}
+                            onChangeText={onChange}
+                            onBlur={onBlur}
+                            icon={icons.lock}
+                            error={errors.email?.message}
+                            />
+
+                    )}
+                />
+
+    
+
+                <CustomButton
+                    title="Sign in"
+                    onPress={() => {void handleSubmit(signin)()}}
+                    className="mt-6"
+                    loading={mutation.isPending}
+                />
+
+                </View>
+                <OAuth/>
+
+            <View className="w-full items-center mt-5">
+                <Link href="/(auth)/signup" className="text-lg  text-general-200 mt-10">
+                    <Text>
+                        Don&apos;t have an account?   
+                    </Text>
+                    <Text className="text-primary-500 ml-4 ">{" "} Sign up</Text>
+                </Link>
+                </View>
+            </View>
+
+        </ScrollView>
+        </TouchableWithoutFeedback>
+                    </KeyboardAvoidingView>
   )
 }
 
-export default signin
+export default Signin

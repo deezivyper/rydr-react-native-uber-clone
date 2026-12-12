@@ -8,9 +8,11 @@ import PasswordInput from "@/components/forms/PasswordInput";
 import CustomButton from "@/components/CustomButton";
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "expo-router";
+import OAuth from "@/components/GAuth";
+
 
 const Signup = () => {
-    const {control, handleSubmit, formState:{errors,isSubmitting}} = useForm<SignupType>({
+    const {control, handleSubmit, formState:{errors}} = useForm<SignupType>({
         resolver: zodResolver(signupSchema),
         defaultValues:{
             name:"",
@@ -133,6 +135,7 @@ const Signup = () => {
                 />
 
                 </View>
+                <OAuth/>
 
             <View className="w-full items-center mt-5">
                 <Link href="/(auth)/signin" className="text-lg  text-general-200 mt-10">
